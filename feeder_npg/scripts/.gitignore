@@ -1,0 +1,35 @@
+# Data (too large for git)
+data/raw/
+data/processed/
+*.csv
+*.xlsx
+*.h5
+
+# Models
+models/*.pkl
+models/*.pt
+models/*.onnx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# MLflow
+mlruns/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+EOF   
+.cdsapirc
+
+# Downloaded NPG data; do not publish raw dataset files
+data/npg_sample/
+data/npg_raw/
+data/npg_processed/

@@ -1,0 +1,26 @@
+{
+  "target_buildings": [
+    "Mouse_health_Buddy",
+    "Cockatoo_education_Tyler"
+  ],
+  "lstm": {
+    "lookback": 24,
+    "epochs": 20,
+    "batch_size": 256,
+    "patience": 5,
+    "seed": 42
+  },
+  "ensemble_weights": {
+    "xgboost": 0.4,
+    "lightgbm": 0.3,
+    "lstm": 0.2
+  },
+  "rolling_origin": {
+  "recent_folds": 4,
+  "recent_validation_days": 28,
+  "minimum_train_days": 180,
+  "transition_start": "2016-09-01",
+  "transition_end": "2017-02-01",
+  "coverage_warning_threshold_percent": 95
+  }
+}

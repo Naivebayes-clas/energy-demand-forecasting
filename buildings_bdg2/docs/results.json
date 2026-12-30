@@ -1,0 +1,304 @@
+{
+  "task": "one_step_ahead_forecast",
+  "target": "electricity_kwh",
+  "test_set_note": "Use per-building metrics. Mouse has a major zero-demand regime change in the source data.",
+  "validation": {
+    "persistence_24h": {
+      "overall": {
+        "MAE": 8.90188303467082,
+        "RMSE": 19.294005794178027,
+        "WAPE_percent": 2.4234411328214973,
+        "R2": 0.9973401883001332,
+        "zero_target_rate_percent": 50.75964160498636,
+        "negative_raw_predictions": 0,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 18.07842859968354,
+          "RMSE": 27.49551141672032,
+          "WAPE_percent": 2.4234411328214973,
+          "R2": 0.5704829440401535,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "WAPE_percent": null,
+          "R2": 1.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    },
+    "weekly_168h": {
+      "overall": {
+        "MAE": 7.257797915855084,
+        "RMSE": 15.993276390917458,
+        "WAPE_percent": 1.9758567860850083,
+        "R2": 0.9981724007627558,
+        "zero_target_rate_percent": 50.75964160498636,
+        "negative_raw_predictions": 0,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 14.73953105221519,
+          "RMSE": 22.79170630963153,
+          "WAPE_percent": 1.9758567860850083,
+          "R2": 0.7048719486815995,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "WAPE_percent": null,
+          "R2": 1.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    },
+    "xgboost": {
+      "overall": {
+        "MAE": 4.252593717303229,
+        "RMSE": 8.577661178573784,
+        "WAPE_percent": 1.157722528542751,
+        "R2": 0.9994742928816237,
+        "zero_target_rate_percent": 50.75964160498636,
+        "negative_raw_predictions": 949,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 8.579018704571302,
+          "RMSE": 12.223308896465944,
+          "WAPE_percent": 1.1500306397353046,
+          "R2": 0.9151143293446543,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.0556626475358899,
+          "RMSE": 0.1140815182540476,
+          "WAPE_percent": null,
+          "R2": 0.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 949,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    },
+    "lightgbm": {
+      "overall": {
+        "MAE": 4.336478676190538,
+        "RMSE": 8.613147996184033,
+        "WAPE_percent": 1.1805592990328568,
+        "R2": 0.999469934056387,
+        "zero_target_rate_percent": 50.75964160498636,
+        "negative_raw_predictions": 104,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 8.736345856711866,
+          "RMSE": 12.273915583721125,
+          "WAPE_percent": 1.1711205862262173,
+          "R2": 0.9144099905640065,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.06830360621436046,
+          "RMSE": 0.11059941171585572,
+          "WAPE_percent": null,
+          "R2": 0.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 104,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    }
+  },
+  "test": {
+    "persistence_24h": {
+      "overall": {
+        "MAE": 8.297629828944839,
+        "RMSE": 17.742778001326162,
+        "WAPE_percent": 2.2248850024743794,
+        "R2": 0.997758439204771,
+        "zero_target_rate_percent": 50.08648856428983,
+        "negative_raw_predictions": 0,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 16.62401540238737,
+          "RMSE": 25.113807256022437,
+          "WAPE_percent": 2.2248850024743794,
+          "R2": 0.6379595471186592,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "WAPE_percent": null,
+          "R2": 1.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    },
+    "weekly_168h": {
+      "overall": {
+        "MAE": 7.999136728810302,
+        "RMSE": 16.38217356489639,
+        "WAPE_percent": 2.1448485540521114,
+        "R2": 0.9980890455702867,
+        "zero_target_rate_percent": 50.08648856428983,
+        "negative_raw_predictions": 0,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 16.02599476318829,
+          "RMSE": 23.187955646672858,
+          "WAPE_percent": 2.144848554052111,
+          "R2": 0.6913566615540496,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.0,
+          "RMSE": 0.0,
+          "WAPE_percent": null,
+          "R2": 1.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    },
+    "xgboost": {
+      "overall": {
+        "MAE": 3.729890348894803,
+        "RMSE": 8.132129232706223,
+        "WAPE_percent": 1.0001141614177382,
+        "R2": 0.9995291139461352,
+        "zero_target_rate_percent": 50.08648856428983,
+        "negative_raw_predictions": 860,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 7.428642665778724,
+          "RMSE": 11.510248092431203,
+          "WAPE_percent": 0.9942168155991251,
+          "R2": 0.9239496258601169,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.04391192719582279,
+          "RMSE": 0.07999779702615106,
+          "WAPE_percent": null,
+          "R2": 0.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 860,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    },
+    "lightgbm": {
+      "overall": {
+        "MAE": 3.716046289879349,
+        "RMSE": 8.193657135952305,
+        "WAPE_percent": 0.9964020846064289,
+        "R2": 0.9995219615178903,
+        "zero_target_rate_percent": 50.08648856428983,
+        "negative_raw_predictions": 304,
+        "prediction_clipped_to_zero": true
+      },
+      "by_building": {
+        "Cockatoo_education_Tyler": {
+          "MAE": 7.392504351314787,
+          "RMSE": 11.597284390341029,
+          "WAPE_percent": 0.9893802227592283,
+          "R2": 0.9227951470445281,
+          "zero_target_rate_percent": 0.0,
+          "negative_raw_predictions": 0,
+          "prediction_clipped_to_zero": true
+        },
+        "Mouse_health_Buddy": {
+          "MAE": 0.052285128886320045,
+          "RMSE": 0.0875505080208857,
+          "WAPE_percent": null,
+          "R2": 0.0,
+          "zero_target_rate_percent": 100.0,
+          "negative_raw_predictions": 304,
+          "prediction_clipped_to_zero": true
+        }
+      }
+    }
+  },
+  "feature_columns": [
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "airTemperature",
+    "airTemperature_missing",
+    "dewTemperature",
+    "dewTemperature_missing",
+    "precipDepth1HR",
+    "precipDepth1HR_missing",
+    "precipDepth6HR",
+    "precipDepth6HR_missing",
+    "seaLvlPressure",
+    "seaLvlPressure_missing",
+    "windSpeed",
+    "windSpeed_missing",
+    "cloudCoverage",
+    "cloudCoverage_missing",
+    "windDirection",
+    "windDirection_missing",
+    "lag_1",
+    "lag_1_observed",
+    "lag_24",
+    "lag_24_observed",
+    "lag_168",
+    "lag_168_observed",
+    "rolling_mean_24",
+    "rolling_std_24",
+    "observed_count_24",
+    "rolling_mean_168",
+    "rolling_std_168",
+    "observed_count_168",
+    "hours_since_target_observation",
+    "temp_anomaly"
+  ],
+  "split_dates": {
+    "train_start": "2016-01-08 00:00:00",
+    "train_end": "2017-05-28 19:00:00",
+    "validation_start": "2017-05-28 20:00:00",
+    "validation_end": "2017-09-14 09:00:00",
+    "test_start": "2017-09-14 10:00:00",
+    "test_end": "2017-12-31 23:00:00"
+  }
+}

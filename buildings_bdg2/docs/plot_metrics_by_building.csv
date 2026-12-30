@@ -1,0 +1,9 @@
+building_id,model,MAE,RMSE,zero_actual_rate_percent
+Cockatoo_education_Tyler,persistence_24h,16.349621997300947,24.506963203818618,0.0
+Cockatoo_education_Tyler,weekly_168h,15.975506027890237,23.199852302570466,0.0
+Cockatoo_education_Tyler,xgboost,7.576707407685632,11.46032377968048,0.0
+Cockatoo_education_Tyler,lightgbm,7.48495869027851,11.482284231941694,0.0
+Mouse_health_Buddy,persistence_24h,0.0,0.0,100.0
+Mouse_health_Buddy,weekly_168h,0.0,0.0,100.0
+Mouse_health_Buddy,xgboost,0.1594572746547611,0.22582132552812875,100.0
+Mouse_health_Buddy,lightgbm,0.09435191295758939,0.12759230726936932,100.0

@@ -1,0 +1,38 @@
+# Secrets
+.cdsapirc
+.env
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.egg-info/
+
+# Experiment tracking
+mlruns/
+mlflow.db
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+anaconda_projects/
+
+# Model artefacts
+*.pkl
+*.pt
+*.onnx
+
+# Track A data (BDG2 meters, weather, metadata)
+buildings_bdg2/data/
+
+# Track B data (NPG licensing + size)
+data/npg_sample/
+data/npg_raw/
+data/npg_processed/
+data/weather_archive/
