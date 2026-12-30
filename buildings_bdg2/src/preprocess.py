@@ -208,11 +208,11 @@ class EnergyPreprocessor:
         dt = df["date"].dt
         df["hour_sin"] = np.sin(2 * np.pi * dt.hour / 24)
         df["hour_cos"] = np.cos(2 * np.pi * dt.hour / 24)
-        df["dow_sin"] = np.sin(2 * np.pi * dt.dayofweek / 7)
-        df["dow_cos"] = np.cos(2 * np.pi * dt.dayofweek / 7)
+        df["dow_sin"] = np.sin(2 * np.pi * dt.day_of_week / 7)
+        df["dow_cos"] = np.cos(2 * np.pi * dt.day_of_week / 7)
         df["month_sin"] = np.sin(2 * np.pi * (dt.month - 1) / 12)
         df["month_cos"] = np.cos(2 * np.pi * (dt.month - 1) / 12)
-        df["is_weekend"] = (dt.dayofweek >= 5).astype(int)
+        df["is_weekend"] = (dt.day_of_week >= 5).astype(int)
 
         # Weather missingness is explicitly flagged. Use causal forward-fill
         # within the site; any remaining leading/long gaps get a neutral zero
