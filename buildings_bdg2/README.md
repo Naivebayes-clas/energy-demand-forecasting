@@ -111,17 +111,16 @@ zero on this building.
 
 ## Layout
 
-\`\`\`text
-src/preprocess.py         features, chronological split, zero-target preservation
-src/models.py             EnergyForecaster wrapper (XGBoost / LightGBM / baselines)
-src/train.py              end-to-end entry point
-src/rolling_origin.py     expanding-window evaluation, recent + transition folds
-src/audit_target_gaps.py  coverage audits and gap flags
-src/visualize.py          per-building forecast plots and MAE bars
-api/app.py                FastAPI single-row inference with schema validation
-dashboard/                Streamlit explorer over saved outputs
-tests/                    9 tests: API contract, split integrity, metric edge cases
-\`\`\`
+src/preprocess.py                    features, chronological split, zero-target preservation
+src/models.py                           EnergyForecaster wrapper (XGBoost / LightGBM /             baselines)
+
+src/train.py                                end-to-end entry point
+src/rolling_origin.py                 expanding-window evaluation, recent + transition folds
+src/audit_target_gaps.py         coverage audits and gap flags
+src/visualize.py                          per-building forecast plots and MAE bars
+api/app.py                                  FastAPI single-row inference with schema validation
+dashboard/                                Streamlit explorer over saved outputs
+tests/                                           9 tests: API contract, split integrity, metric edge cases
 
 ## Tests
 
@@ -136,9 +135,9 @@ Nine tests cover the parts most likely to break silently:
 - Metrics stay finite when a building's entire target series is zero
 - Negative predictions are clipped before scoring
 
-\`\`\`bash
+```
 pytest -v        # 9 passed
-\`\`\`
+```
 
 ## Reproducibility
 

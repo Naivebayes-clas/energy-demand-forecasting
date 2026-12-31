@@ -61,13 +61,13 @@ validation data; the test split is never used for feature selection.
 
 ## Track A quick start
 
-\`\`\`bash
+```
 cd buildings_bdg2
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-training-lock.txt -r requirements-dev.txt
 python src/train.py
 pytest -v
-\`\`\`
+```
 
 Outputs land in `docs/` (metrics JSON, prediction CSV, diagnostic plots) and
 `models/`. GitHub Actions installs the same lockfile on a clean runner and
