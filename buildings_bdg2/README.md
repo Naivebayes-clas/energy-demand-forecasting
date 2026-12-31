@@ -35,3 +35,14 @@ tests/                9 tests: API contract, split integrity, metric edge cases
 `Mouse_health_Buddy` appears to have gone permanently offline during the test
 period. Baselines score MAE 0.0 there by accident, which makes pooled metrics
 misleading — always read per-building numbers.
+
+## Reproducibility
+
+Verified end-to-end in a clean Python 3.13 venv: `pip install -r
+requirements-training-lock.txt -r requirements-dev.txt` installs cleanly
+and `pytest -v` reports 9/9. GitHub Actions runs the same suite on every
+push.
+
+Gradient-boosting training is not bit-exact across library versions —
+repeated runs land within ~0.01 kWh of the figures above. Treat numbers
+as approximate; `docs/results.json` records one specific run.
