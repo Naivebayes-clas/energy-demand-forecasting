@@ -91,41 +91,47 @@ Refits the model without weather features and compares validation error. Feature
 python scripts/plot_npg_pilot.py
 ```
 
-### Results — provisional, both timestamp conventions
+### Results — provisional chronological evaluation
 
-| Model                        | Aug/Sep MAE (kWh) | Aug/Sep RMSE | Jan/Jun MAE (kWh) | Jan/Jun RMSE |
-| ---------------------------- | ----------------- | ------------ | ----------------- | ------------ |
-| Naive reference              | 13.18             | 18.59        | 13.38             | 18.93        |
-| LightGBM (weather + history) | **12.10**         | **17.18**    | **12.73**         | **18.02**    |
-| Improvement                  | 8.2 %             | 7.6 %        | 4.8 %             | 4.8 %        |
+The current saved evaluation uses 472 forecast origins common to both
+timestamp-alignment scenarios. Each scenario uses the same chronological
+origin split: 328 training origins, 69 validation origins, and 71 test origins,
+with a 48-hour purge between split blocks. 
 
+| Alignment scenario | Split      | Model       | MAE (kWh) | RMSE (kWh) | WAPE (%)   |
+| ------------------ | ---------- | ----------- | ---------:| ----------:| ----------:|
+| Start-labelled     | Validation | Persistence | 8.753     | 12.275     | 42.923     |
+| Start-labelled     | Validation | Weekly      | 5.210     | 8.266      | 25.547     |
+| Start-labelled     | Validation | LightGBM    | 6.971     | 8.727      | 34.185     |
+| Start-labelled     | Test       | Persistence | 7.904     | 10.030     | 37.733     |
+| Start-labelled     | Test       | Weekly      | **2.737** | **3.755**  | **13.068** |
+| Start-labelled     | Test       | LightGBM    | 4.575     | 5.597      | 21.841     |
+| End-labelled       | Validation | Persistence | 8.127     | 11.395     | 39.852     |
+| End-labelled       | Validation | Weekly      | 5.200     | 8.280      | 25.500     |
+| End-labelled       | Validation | LightGBM    | 6.588     | 8.057      | 32.304     |
+| End-labelled       | Test       | Persistence | 7.218     | 9.211      | 34.462     |
+| End-labelled       | Test       | Weekly      | **2.778** | **3.800**  | **13.262** |
+| End-labelled       | Test       | LightGBM    | 4.462     | 5.448      | 21.301     |
 
+### Interpretation
 
+In these saved results, LightGBM improves on the one-hour persistence
+baseline, but it does **not** beat the weekly seasonal baseline. Weekly
+persistence has the lowest validation and test MAE in both timestamp-alignment
+scenarios. Do not describe LightGBM as outperforming “the baseline” without
+specifying which baseline.
 
-### What the numbers say
+The two baselines are not duplicates in this evaluation. Persistence repeats
+the latest completed hourly reading available at the forecast origin; weekly
+persistence uses the reading 168 hours before each forecast valid time. The
+saved prediction columns differ.
 
-LightGBM beats the naive reference in both windows, but by only **5–8 %**. That is a modest margin and worth stating plainly rather than dressing up. For context, Track A's model improves on its baseline by **56 %** on the one building with live demand.
-
-The gap between the two tracks is expected, not a modelling failure. Track B removes the previous hour as a predictor, extends the horizon to 48 hours, and aggregates hundreds of premises onto one feeder — which smooths away exactly the per-meter autocorrelation that makes building-level forecasting easy. A 5–8 % improvement at 48-hour horizon on an aggregate feeder is a realistic result; a 56 % improvement there would be suspicious.
-
-The two windows also differ meaningfully: August/September shows roughly 8 % improvement against January/June's 5 %, suggesting the weather signal is stronger in the shoulder season than in deep winter, when heating load may be better captured by simple persistence.
-
-
-### Weather ablation — validation only
-
-
-
-
-| Scenario | With weather | Without weather | Benefit |
-| -------- | ------------ | --------------- | ------- |
-| Aug/Sep  | 12.0996      | 12.3075         | 1.7 %   |
-| Jan/Jun  | 12.7326      | 12.8742         | 1.1 %   |
-
-Weather helps, but barely — around 1–2 %. This is the honest reading: the bulk of the model's advantage over the naive reference comes from consumption history and calendar structure, not from the forecast. Anyone claiming large weather-driven gains at this horizon on a single feeder should be treated sceptically.
-
+These metrics are provisional historical diagnostics for one feeder. The
+half-hour timestamp convention and assumed six-hour weather-run availability
+delay remain unverified. Keep the two alignment scenarios separate, and do
+not present these results as definitive performance claims.
 
 ### Design notes
-
 
 - **Purged chronological split.** 70/15/15 by forecast origin with a 48-hour embargo matching the maximum horizon, so target windows cannot leak across boundaries.
 - **Origin-level completeness gating.** An origin contributes samples only if all 48 leads have continuous history and complete targets; everything else goes to a coverage audit CSV rather than being silently dropped.
@@ -133,12 +139,6 @@ Weather helps, but barely — around 1–2 %. This is the honest reading: the bu
 - **Feature groups.** Weather (7 variables) + meter history (lags 1/24/168 h, rolling means) + cyclical calendar encodings and `lead_hours`.
 - **Provenance everywhere.** Every output carries a `_PROVISIONAL` suffix and a companion metadata JSON naming the assumptions that produced it.
 
-
-
 ## Data acquisition
 
 NPG raw and processed data are gitignored for licensing and size reasons (~600 MB of Parquet). A fresh clone cannot reproduce Track B without obtaining the aggregated smart-meter dataset from Energy Systems Catapult separately. `scripts/test_tigge_download.py` additionally requires `cdsapi`, a configured `.cdsapirc`, and accepted TIGGE dataset terms.
-
-
-
-
